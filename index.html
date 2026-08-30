@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>scriBDog — портфолио</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Rubik+Wet+Paint&family=Comfortaa:wght@700&display=swap');
+
+:root{
+  --green:#3d8b40;
+  --green2:#4a9e4e;
+  --pink:#f184a2;
+  --pink2:#f7a9c1;
+  --black:#050505;
+  --white:#fff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--green);
+  color:var(--black);
+  overflow-x:hidden;
+  font-family:"Comfortaa",Arial,sans-serif;
+}
+body:before{
+  content:"";
+  position:fixed;inset:0;pointer-events:none;z-index:50;
+  opacity:.08;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+body:after{
+  content:"";
+  position:fixed;inset:0;pointer-events:none;z-index:49;
+  background:radial-gradient(circle at 50% 50%, transparent 50%, rgba(0,0,0,0.4) 100%);
+}
+a{color:inherit;text-decoration:none}
+.page{min-height:100vh;padding:30px 3vw 90px;position:relative}
+.container{max-width:1470px;margin:auto}
+.hero{
+  display:grid;
+  grid-template-columns:1fr 1.22fr;
+  gap:5vw;
+  align-items:center;
+  padding:55px 2vw 30px;
+}
+.logo{
+  font-family:"Rubik Wet Paint",Impact,sans-serif;
+  font-size:clamp(70px,8.2vw,150px);
+  color:var(--pink);
+  line-height:.82;
+  letter-spacing:1px;
+  -webkit-text-stroke:6px var(--black);
+  paint-order:stroke fill;
+  filter:drop-shadow(7px 7px 0 var(--black));
+  transform:rotate(-2deg);
+  display:inline-block;
+}
+.hero-photo{
+  width:100%;
+  max-height:610px;
+  object-fit:cover;
+  display:block;
+}
+.intro{text-align:center;margin:55px auto 0;max-width:1320px}
+.outline-title,.section-title{
+  font-family:"Rubik Mono One","Arial Black",sans-serif;
+  color:var(--pink);
+  -webkit-text-stroke:4px var(--black);
+  paint-order:stroke fill;
+  filter:drop-shadow(4px 4px 0 var(--black));
+  text-transform:uppercase;
+  line-height:1;
+}
+.outline-title{font-size:clamp(42px,5vw,82px);margin:0 0 24px}
+.subtitle{
+  font-family:"Rubik Mono One","Arial Black",sans-serif;
+  color:var(--pink2);
+  font-size:clamp(24px,2.8vw,48px);
+  line-height:1.25;
+  -webkit-text-stroke:2.5px var(--black);
+  paint-order:stroke fill;
+  filter:drop-shadow(3px 3px 0 var(--black));
+}
+.portfolio{margin:100px auto 0;max-width:1350px}
+.portfolio-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:35px;
+  align-items:center;
+  margin:70px 0;
+}
+.section-title{font-size:clamp(40px,5vw,76px);margin:0 0 25px}
+.desc{
+  font-family:"Rubik Mono One",Arial,sans-serif;
+  color:var(--pink2);
+  font-size:clamp(21px,2.1vw,38px);
+  line-height:1.35;
+  -webkit-text-stroke:1.8px var(--black);
+}
+.art{width:100%;display:block;object-fit:cover}
+.stars{
+  position:absolute;
+  font-family:Arial,sans-serif;
+  color:#000;
+  font-size:90px;
+  line-height:.7;
+  pointer-events:none;
+}
+.s1{left:2%;top:25px;transform:rotate(15deg)}
+.s2{left:8%;top:115px;font-size:65px;transform:rotate(-12deg)}
+.s3{right:2%;top:520px;font-size:120px;transform:rotate(-15deg)}
+.s4{right:7%;top:700px;font-size:70px}
+.s5{left:5%;bottom:80px;font-size:85px;transform:rotate(20deg)}
+.s6{right:0;bottom:0;font-size:170px;transform:rotate(-18deg)}
+.nav{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin:60px 0 0}
+.button{
+  font-family:"Rubik Mono One",Arial,sans-serif;
+  font-size:clamp(17px,1.6vw,27px);
+  padding:18px 25px;
+  background:var(--pink);
+  border:6px solid #000;
+  box-shadow:8px 8px 0 #000;
+  transition:.15s ease;
+}
+.button:hover{transform:translate(5px,5px);box-shadow:3px 3px 0 #000;background:#fff}
+.socials{display:flex;gap:24px;justify-content:center;margin-top:40px}
+.socials img{
+  width:92px;height:92px;object-fit:cover;
+  border:5px solid #000;box-shadow:6px 6px 0 #000;
+  transition:.15s;
+}
+.socials img:hover{transform:rotate(-4deg) scale(1.04)}
+.decor-art{position:absolute;right:7%;top:61%;width:260px;max-width:22vw}
+.page-header{
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  margin-bottom:45px;
+}
+.back{
+  background:#000;color:#fff;border:4px solid #fff;
+  padding:12px 18px;font-weight:900;
+  font-family:monospace;font-size:18px;
+}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:35px}
+.card{border:6px solid #000;background:#000;box-shadow:9px 9px 0 #000;overflow:hidden}
+.card img{width:100%;display:block}
+.card p{color:#fff;font-family:"Rubik Mono One",sans-serif;font-size:22px;padding:14px;margin:0}
+.project-section{
+  background:rgba(0,0,0,0.3);
+  border:6px solid #000;
+  box-shadow:9px 9px 0 #000;
+  padding:30px;
+  margin-bottom:35px;
+}
+.project-img{
+  width:100%;
+  border:4px solid #000;
+  box-shadow:4px 4px 0 #000;
+  margin-bottom:20px;
+  display:block;
+}
+.files{max-width:1050px;margin:auto}
+.file{
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:20px 24px;margin:22px 0;
+  background:var(--pink);border:6px solid #000;
+  box-shadow:8px 8px 0 #000;
+  font-family:"Rubik Mono One",sans-serif;font-size:24px;
+}
+.download{
+  background:#000;color:#fff;padding:10px 16px;white-space:nowrap;
+  font-family:monospace;font-weight:900;
+}
+@media(max-width:800px){
+  .page{padding:18px 16px 60px}
+  .hero{grid-template-columns:1fr;gap:45px;padding-top:45px}
+  .logo{text-align:center;display:block}
+  .portfolio-row,.gallery{grid-template-columns:1fr}
+  .portfolio-row:nth-child(odd) .art{order:-1}
+  .decor-art{position:relative;right:auto;top:auto;width:45%;max-width:none;margin:30px auto}
+  .page-header{align-items:flex-start;flex-direction:column}
+  .file{font-size:17px;padding:15px}
+}
+</style>
+</head>
+<body>
+
+<section id="home" class="page">
+  <div class="stars s1">☆</div><div class="stars s2">☆</div>
+  <div class="stars s3">☆</div><div class="stars s4">☆</div>
+  <div class="stars s5">☆</div><div class="stars s6">☆</div>
+
+  <div class="container">
+    <div class="hero">
+      <div><div class="logo">scriBDog</div></div>
+      <img class="hero-photo" src="assets/industrial.jpg" alt="Заброшенный промышленный комплекс">
+    </div>
+
+    <div class="intro">
+      <h2 class="outline-title">Геймдизайнер:</h2>
+      <div class="subtitle">аналогии, сценарии, механика игр,<br>лор вселенной и многое другое</div>
+    </div>
+
+    <div class="portfolio">
+      <div class="portfolio-row">
+        <div>
+          <h2 class="section-title">Писатель:</h2>
+          <div class="subtitle">от хоррора до повседневки.<br>работы на любой вкус</div>
+        </div>
+        <img class="art" src="assets/minecraft.jpg" alt="Ретро-скриншот">
+      </div>
+
+      <div class="portfolio-row">
+        <div>
+          <h2 class="section-title">Связь:</h2>
+          <div class="socials">
+            <a href="https://t.me/puppymustdie" target="_blank" aria-label="Telegram"><img src="assets/telegram.jpg" alt="Telegram"></a>
+            <a href="https://vk.ru/zombiepuppy666" target="_blank" aria-label="VK"><img src="assets/vk.jpg" alt="VK"></a>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:center">
+          <img class="decor-art" src="assets/cat.jpg" alt="">
+        </div>
+      </div>
+
+      <div class="nav">
+        <a class="button" href="#games">Портфолио геймдизайнера</a>
+        <a class="button" href="#writer">Портфолио писателя</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="games" class="page">
+  <div class="container">
+    <div class="page-header">
+      <h1 class="section-title">Портфолио геймдизайнера</h1>
+      <a class="back" href="#home">← НА ГЛАВНУЮ</a>
+    </div>
+    <div class="project-section">
+      <img class="project-img" src="assets/game/table.png" alt="Скриншот таблицы диалогов">
+      <div class="file">
+        <span>Пример сюжета</span>
+        <a class="download" href="files/story.docx" download>СКАЧАТЬ</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="writer" class="page">
+  <div class="container">
+    <div class="page-header">
+      <h1 class="section-title">Портфолио писателя</h1>
+      <a class="back" href="#home">← НА ГЛАВНУЮ</a>
+    </div>
+    <div class="files">
+      <div class="file"><span>Название книги 01</span><a class="download" href="files/book-01.fb2" download>СКАЧАТЬ</a></div>
+      <div class="file"><span>Название книги 02</span><a class="download" href="files/book-02.fb2" download>СКАЧАТЬ</a></div>
+      <div class="file"><span>Название книги 03</span><a class="download" href="files/book-03.fb2" download>СКАЧАТЬ</a></div>
+    </div>
+  </div>
+</section>
+
+<script>
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+  });
+});
+</script>
+</body>
+</html>
